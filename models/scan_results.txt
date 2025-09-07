@@ -1,0 +1,81 @@
+[17:05:41] Soda Core 3.5.1
+[17:05:41] Invalid user defined failed rows check configuration key "store failed rows"
+  +-> line=2,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "table"
+  +-> line=2,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "store failed rows"
+  +-> line=8,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "table"
+  +-> line=8,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "store failed rows"
+  +-> line=14,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "table"
+  +-> line=14,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "store failed rows"
+  +-> line=20,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "table"
+  +-> line=20,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "store failed rows"
+  +-> line=27,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "table"
+  +-> line=27,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "store failed rows"
+  +-> line=34,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "table"
+  +-> line=34,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "store failed rows"
+  +-> line=41,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "table"
+  +-> line=41,col=5 in checks.yml
+[17:05:41] Using DefaultSampler
+[17:05:41] Using DefaultSampler
+[17:05:41] Using DefaultSampler
+[17:05:41] Scan summary:
+[17:05:41] 4/7 checks PASSED: 
+[17:05:41]     claims_transformation56 in postgres
+[17:05:41]       Missing Policy_ID [PASSED]
+[17:05:41]       Missing Claim_Status [PASSED]
+[17:05:41]       Duplicate Policy_ID [PASSED]
+[17:05:41]       Invalid Claim Ratio [PASSED]
+[17:05:41] 3/7 checks FAILED: 
+[17:05:41]     claims_transformation56 in postgres
+[17:05:41]       Claim Amount > 0 [FAILED]
+[17:05:41]         check_value: 75
+[17:05:41]         failed_rows_sample_ref: not-persisted Samples are not sent to Soda Cloud 7x(75/75)
+[17:05:41]       High-value claims check [FAILED]
+[17:05:41]         check_value: 10
+[17:05:41]         failed_rows_sample_ref: not-persisted Samples are not sent to Soda Cloud 7x(10/10)
+[17:05:41]       Outlier detection for Claim Amount [FAILED]
+[17:05:41]         check_value: 3
+[17:05:41]         failed_rows_sample_ref: not-persisted Samples are not sent to Soda Cloud 7x(3/3)
+[17:05:41] 14 errors.
+[17:05:41] Oops! 14 errors. 3 failures. 0 warnings. 4 pass.
+ERRORS:
+[17:05:41] Invalid user defined failed rows check configuration key "store failed rows"
+  +-> line=2,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "table"
+  +-> line=2,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "store failed rows"
+  +-> line=8,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "table"
+  +-> line=8,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "store failed rows"
+  +-> line=14,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "table"
+  +-> line=14,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "store failed rows"
+  +-> line=20,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "table"
+  +-> line=20,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "store failed rows"
+  +-> line=27,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "table"
+  +-> line=27,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "store failed rows"
+  +-> line=34,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "table"
+  +-> line=34,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "store failed rows"
+  +-> line=41,col=5 in checks.yml
+[17:05:41] Invalid user defined failed rows check configuration key "table"
+  +-> line=41,col=5 in checks.yml

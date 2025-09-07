@@ -1,0 +1,37 @@
+version: 2
+
+sources:
+  - name: staging
+    schema: public
+    tables:
+      - name: customers
+        description: Raw customers table
+        columns:
+          - name: Customer_Name
+            tests:
+              - not_null
+          - name: Email
+            tests:
+              - not_null
+              - unique
+          - name: Contact_Number
+            tests:
+              - not_null
+          - name: Age
+            tests:
+              - not_null
+          - name: Gender
+          - name: State
+      - name: claims_policy
+        description: Raw claims table
+        columns:
+          - name: Policy_ID
+            tests:
+              - not_null
+          - name: Claim_Status
+          - name: Claim_Amount
+            tests:
+              - not_null
+          - name: Sum_Insured
+
+

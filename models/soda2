@@ -1,0 +1,7 @@
+checks for customers_transformation56:
+  - missing_count(Email) = 0
+  - duplicate_count(Contact_number) = 0
+  - invalid emails:
+      fail condition: Email NOT LIKE '%@%.%'
+  - valid age groups:
+      fail condition: Age NOT BETWEEN 18 AND 120

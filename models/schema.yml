@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: Dimension table for customers
+    tags: ['nightly','critical']
+    columns:
+      - name: customer_sk
+        description: '{{ doc("dim_customer__customer_sk") }}'
+        tests:
+          - not_null
+          - unique
+      - name: email
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_match_regex:
+              regex: '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'
+      - name: standardized_contact_number
+        tests:
+          - not_null
+  - name: fct_claims
+    description: Fact table for claims with derived metrics
+    tags: ['ci','nightly']
+    columns:
+      - name: claim_id
+        tests:
+          - not_null
+          - unique
+      - name: policy_id
+        tests:
+          - not_null
+      - name: claim_status
+        tests:
+          - accepted_values:
+              values: ['Approved', 'Rejected', 'Not Filed']
+      - name: claim_ratio
+        description: '{{ doc("fct_claims__claim_ratio") }}'
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              strictly: false
+
+

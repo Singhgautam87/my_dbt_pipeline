@@ -1,0 +1,4 @@
+Usage: soda scan [OPTIONS] [SODACL_PATHS]...
+Try 'soda scan --help' for help.
+
+Error: No such option: --log-level

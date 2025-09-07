@@ -1,0 +1,36 @@
+# name: insurance_dqf
+ data_source postgresdb:
+   type: postgres
+   connection:
+     host: 172.17.0.3  # Change this if your database is on another server
+     username: admin
+     password: admin
+     database: test_db
+# #Define your Soda Core quality checks
+# checks for claims_transformation56:
+#   - row_count > 1000# checks for failed_rows_log_2:
+#   - missing_count(failed_row) < 5%
+
+# # Define how to store results (Postgres in this case)
+# quality:
+#   result:
+#     store: postgresdb  # Save results to Postgres
+#     schema: public  # Optional schema
+#     database: test_db
+
+
+
+
+# Define alerting or notifications if quality checks fail
+#alerting:
+#  email:
+#    recipients:
+#      - gautam901267@gmail.com
+#    subject: "Soda Core Quality Check Alert"
+#    body: "An issue was detected in your data quality check. Please investigate."
+
+# Optional: Define custom environment or run settings
+# Soda Core does not use an `environment` field directly. Instead, you define configurations in CLI commands.
+
+
+

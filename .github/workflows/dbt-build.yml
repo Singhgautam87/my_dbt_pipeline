@@ -1,0 +1,66 @@
+name: dbt Build
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            dbt_projects/etl1/target
+          key: ${{ runner.os }}-dbt-${{ hashFiles('**/packages.yml') }}-${{ hashFiles('**/models/**/*.sql') }}-${{ hashFiles('**/models/**/*.yml') }}
+
+      - name: Install dbt
+        run: |
+          python -m pip install --upgrade pip
+          pip install dbt-core dbt-postgres "dbt-utils>=1.1.1,<2.0.0" "dbt-expectations>=0.10.3,<0.11.0"
+
+      - name: Install deps
+        working-directory: dbt_projects/etl1
+        run: dbt deps
+
+      - name: Write profiles.yml
+        run: |
+          mkdir -p ~/.dbt
+          cat > ~/.dbt/profiles.yml << 'EOF'
+          etl1:
+            target: ci
+            outputs:
+              ci:
+                type: postgres
+                host: ${{ secrets.DBT_HOST }}
+                user: ${{ secrets.DBT_USER }}
+                password: ${{ secrets.DBT_PASSWORD }}
+                port: ${{ secrets.DBT_PORT }}
+                dbname: ${{ secrets.DBT_DBNAME }}
+                schema: ${{ secrets.DBT_SCHEMA }}
+                threads: 4
+                keepalives_idle: 0
+          EOF
+
+      - name: Build
+        working-directory: dbt_projects/etl1
+        run: dbt build --fail-fast
+
+      - name: Upload run results
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-target
+          path: dbt_projects/etl1/target
+
+

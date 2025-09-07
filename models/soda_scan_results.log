@@ -1,0 +1,23 @@
+[13:37:24] Soda Core 3.5.1
+[13:37:24] Using DefaultSampler
+[13:37:24] Using DefaultSampler
+[13:37:24] Using DefaultSampler
+[13:37:24] Scan summary:
+[13:37:24] 4/7 checks PASSED: 
+[13:37:24]     claims_transformation56 in postgres
+[13:37:24]       Missing Policy_ID [PASSED]
+[13:37:24]       Missing Claim_Status [PASSED]
+[13:37:24]       Duplicate Policy_ID [PASSED]
+[13:37:24]       Invalid Claim Ratio [PASSED]
+[13:37:24] 3/7 checks FAILED: 
+[13:37:24]     claims_transformation56 in postgres
+[13:37:24]       Claim Amount > 0 [FAILED]
+[13:37:24]         check_value: 75
+[13:37:24]         failed_rows_sample_ref: not-persisted Samples are not sent to Soda Cloud 7x(75/75)
+[13:37:24]       High-value claims check [FAILED]
+[13:37:24]         check_value: 10
+[13:37:24]         failed_rows_sample_ref: not-persisted Samples are not sent to Soda Cloud 7x(10/10)
+[13:37:24]       Outlier detection for Claim Amount [FAILED]
+[13:37:24]         check_value: 3
+[13:37:24]         failed_rows_sample_ref: not-persisted Samples are not sent to Soda Cloud 7x(3/3)
+[13:37:24] Oops! 3 failures. 0 warnings. 0 errors. 4 pass.

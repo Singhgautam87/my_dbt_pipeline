@@ -1,0 +1,11 @@
+datasources:
+  postgres:
+    type: postgres
+    connection:
+      host: localhost  # Change if using a different host
+      port: 5432  # Default PostgreSQL port
+      username: admin  # Replace with your PostgreSQL username
+      password: admin  # Replace with your PostgreSQL password
+      database: test_db  # Replace with your database name
+      schema: public  # Change if using a different schema
+

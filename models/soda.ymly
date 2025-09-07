@@ -1,0 +1,33 @@
+data_source postgres:
+  type: postgres
+  connection:
+    host: 172.17.0.2  # Replace with your actual PostgreSQL host
+    port: 5432  # Default PostgreSQL port
+    username: admin  # Replace with your PostgreSQL username
+    password: admin  # Replace with your PostgreSQL password
+    database: test_db  # Replace with your database name
+    schema: public  # Change if using a different schema
+
+checks for claims_transformation56:
+  - missing_count(Policy_ID) = 0
+  - missing_count(Claim_Status) = 0
+  - duplicate_count(Policy_ID) = 0
+  - failed_rows: Claim_Amount > 0
+  - failed_rows: Claim_Amount > 10000  # Example for high-value claims
+  - failed_rows: outlier(Claim_Amount)
+
+checks for failed_claims_log:
+  - missing_count(failed_check) < 5%
+
+# Optional: Email Alerts for Failed Checks
+alerts:
+  email:
+    recipients:
+      - "gautam901267@gmail.com"
+    subject: "Soda Core Data Quality Alert"
+    body: "An issue was detected in your data quality check. Please investigate."
+
+# Optional: Define environment settings
+environment: production  # Options: development, staging, production
+run_mode: auto  # Options: auto (for automatic checks) or manual (for manual execution)
+

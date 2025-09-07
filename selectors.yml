@@ -1,0 +1,32 @@
+selectors:
+  - name: ci
+    description: Run fast checks in CI
+    definition: "tag:ci state:modified+"
+
+  - name: nightly
+    description: Run full nightly build
+    definition: "*"
+
+selectors:
+  - name: ci
+    definition:
+      union:
+        - method: state
+          value: modified
+          children:
+            - method: config.materialized
+              value: table
+        - method: tag
+          value: critical
+
+  - name: nightly
+    definition:
+      method: tag
+      value: nightly
+
+  - name: staging
+    definition:
+      method: fqn
+      value: etl1.staging
+
+

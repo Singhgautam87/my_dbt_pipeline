@@ -1,0 +1,15 @@
+version: 2
+
+exposures:
+  - name: claims_performance_dashboard
+    type: dashboard
+    maturity: high
+    owner:
+      name: data-team
+      email: data@example.com
+    depends_on:
+      - ref('fct_claims_incremental')
+      - ref('dim_customer_incremental')
+    description: Dashboard tracking claim ratios and high-value claims over time.
+
+

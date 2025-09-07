@@ -1,0 +1,51 @@
+name: dbt & Soda Core CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m venv venv
+          source venv/bin/activate
+          pip install dbt-core soda-core dbt-postgres dbt-utils dbt-expectations
+
+      - name: dbt seed
+        run: |
+          source venv/bin/activate
+          dbt seed
+
+      - name: dbt run
+        run: |
+          source venv/bin/activate
+          dbt run
+
+      - name: dbt test
+        run: |
+          source venv/bin/activate
+          dbt test
+
+      - name: Soda Core scan
+        run: |
+          source venv/bin/activate
+          soda scan -d postgresdb -c models/soda.yml --output csv > soda_validation_results.csv
+
+      - name: Upload Soda Results
+        uses: actions/upload-artifact@v3
+        with:
+          name: soda-validation-results
+          path: soda_validation_results.csv

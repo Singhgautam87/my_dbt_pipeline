@@ -1,0 +1,10 @@
+grep -E '\[.*\] (PASSED|FAILED)' /home/ubuntu/dbt_projects/etl1/models/soda_results.log | while read -r line
+do
+    check_name=$(echo "$line" | awk '{print $4}')  
+    status=$(echo "$line" | awk '{print $NF}')  
+    check_value=$(echo "$line" | grep -o 'check_value: [^ ]*' | cut -d' ' -f2)  
+    failed_rows=$(echo "$line" | grep -o 'failed_rows_sample_ref: .*' | cut -d' ' -f2-)  
+
+    psql -h 172.17.0.2 -U admin -d test_db -c "INSERT INTO soda_validation_results (check_name, status, check_value, failed_rows_sample) VALUES ('$check_name', '$status', '$check_value', '$failed_rows');"
+done
+

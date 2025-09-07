@@ -1,0 +1,23 @@
+checks for claims_transformation56:
+  - missing_count(Policy_ID) = 0  # Ensure no missing Policy IDs
+  - missing_count(Claim_Status) = 0  # Ensure Claim Status is always present
+  - duplicate_count(Policy_ID) = 0  # Ensure unique Policy IDs
+  - failed rows:
+      name: "Invalid Claim Status Num"
+      fail condition: "Claim_Status_Num NOT IN (-1, 0, 1)"
+  - failed rows:
+      name: "Invalid Claim Amount"
+      fail condition: "Claim_Amount < 0"
+  - failed rows:
+      name: "Invalid Sum Insured"
+      fail condition: "Sum_Insured < 0"
+  - failed rows:
+      name: "Claim Ratio Out of Range"
+      fail condition: "claim_ratio < 0 OR claim_ratio > 1"
+  - failed rows:
+      name: "High-Value Claim Flag Incorrect"
+      fail condition: "High_Value_Claim NOT IN (TRUE, FALSE)"
+quality:
+   result:
+     store: postgresdb  # Save results to Postgres
+     schema: public  # Optional schema

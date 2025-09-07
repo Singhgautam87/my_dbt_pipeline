@@ -1,0 +1,26 @@
+checks for claims_transformation56:
+
+  - failed rows:
+      name: "Claim Amount > 0"
+      fail condition: "Claim_Amount <= 0"
+
+  - failed rows:
+      name: "Missing Policy_ID"
+      fail condition: "Policy_ID IS NULL"
+
+  - failed rows:
+      name: "Duplicate Policy_ID"
+      fail condition: "Policy_ID IN (SELECT Policy_ID FROM claims_transformation56 GROUP BY Policy_ID HAVING COUNT(*) > 1)"
+
+  - failed rows:
+      name: "High-value claims check"
+      fail condition: "Claim_Amount > (SELECT percentile_cont(0.90) WITHIN GROUP (ORDER BY Claim_Amount) FROM claims_transformation56)"
+
+  - failed rows:
+      name: "Invalid Claim Ratio"
+      fail condition: "Claim_Amount / NULLIF(Sum_Insured, 0) NOT BETWEEN 0 AND 1"
+
+  - failed rows:
+      name: "Outlier detection for Claim Amount"
+      fail condition: "Claim_Amount > (SELECT avg(Claim_Amount) + 3 * stddev(Claim_Amount) FROM claims_transformation56)"
+
